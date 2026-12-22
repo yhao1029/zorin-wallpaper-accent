@@ -1,0 +1,12 @@
+[Unit]
+Description=Recolour Zorin theme to match the wallpaper
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/python3 -I %h/.local/share/zorin-wallpaper-accent/wallpaper_accent.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target
